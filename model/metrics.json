@@ -1,0 +1,383 @@
+{
+  "run_id": "oyp-p1-s0-x01000",
+  "chosen_model": "gradient_boosting_tuned",
+  "threshold": 0.9427236620699206,
+  "cv_model_comparison": [
+    {
+      "model": "hgb_default",
+      "cv_pr_auc_mean": 0.9364,
+      "per_fold": [
+        0.935,
+        0.9378
+      ]
+    },
+    {
+      "model": "random_forest",
+      "cv_pr_auc_mean": 0.9215,
+      "per_fold": [
+        0.918,
+        0.925
+      ]
+    },
+    {
+      "model": "logistic_C0.1",
+      "cv_pr_auc_mean": 0.7668,
+      "per_fold": [
+        0.7702,
+        0.7634
+      ]
+    },
+    {
+      "model": "logistic_C1",
+      "cv_pr_auc_mean": 0.753,
+      "per_fold": [
+        0.7456,
+        0.7604
+      ]
+    }
+  ],
+  "tuning_best": {
+    "params": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 20,
+      "l2_regularization": 5.0,
+      "max_iter": 600,
+      "max_features": 0.5
+    },
+    "cv_pr_auc": 0.9366
+  },
+  "validation": {
+    "logistic": {
+      "pr_auc": 0.7687065225145406,
+      "roc_auc": 0.9772580741803072,
+      "threshold": 0.9407280083987484,
+      "val_f1": 0.7022045086561215,
+      "val_precision": 0.7573885008060183,
+      "val_recall": 0.6545159043417692,
+      "fit_seconds": 20.0
+    },
+    "gradient_boosting_tuned": {
+      "pr_auc": 0.9466637262170181,
+      "roc_auc": 0.9958821392668727,
+      "threshold": 0.9427236620699206,
+      "val_f1": 0.892077655854335,
+      "val_precision": 0.927997992975414,
+      "val_recall": 0.858834455537497,
+      "fit_seconds": 41.0
+    },
+    "random_forest": {
+      "pr_auc": 0.9362299590097849,
+      "roc_auc": 0.9942254948141689,
+      "threshold": 0.8802630280562543,
+      "val_f1": 0.8780428134556575,
+      "val_precision": 0.9278697001034126,
+      "val_recall": 0.8332946366380312,
+      "fit_seconds": 134.0
+    }
+  },
+  "test": {
+    "rows": 141375,
+    "positives": 3901,
+    "pr_auc": 0.9441689507136664,
+    "roc_auc": 0.9961504174728953,
+    "precision": 0.9142779881016766,
+    "recall": 0.8667008459369393,
+    "f1": 0.8898539281484406,
+    "false_positive_rate": 0.002305890568398388,
+    "tp": 3381,
+    "fp": 317,
+    "fn": 520,
+    "tn": 137157
+  },
+  "test_recall_by_typology": [
+    {
+      "typology": "FR-04",
+      "test_positives": 210,
+      "recall": 1.0
+    },
+    {
+      "typology": "FR-07",
+      "test_positives": 250,
+      "recall": 0.64
+    },
+    {
+      "typology": "FR-08",
+      "test_positives": 189,
+      "recall": 0.963
+    },
+    {
+      "typology": "FR-10",
+      "test_positives": 195,
+      "recall": 0.9949
+    },
+    {
+      "typology": "ML-01",
+      "test_positives": 78,
+      "recall": 0.9744
+    },
+    {
+      "typology": "ML-03",
+      "test_positives": 27,
+      "recall": 1.0
+    },
+    {
+      "typology": "ML-04",
+      "test_positives": 54,
+      "recall": 0.963
+    },
+    {
+      "typology": "ML-05",
+      "test_positives": 36,
+      "recall": 0.9722
+    },
+    {
+      "typology": "ML-06",
+      "test_positives": 49,
+      "recall": 1.0
+    },
+    {
+      "typology": "ML-07",
+      "test_positives": 45,
+      "recall": 0.9778
+    },
+    {
+      "typology": "ML-08",
+      "test_positives": 36,
+      "recall": 0.9722
+    },
+    {
+      "typology": "ML-09",
+      "test_positives": 99,
+      "recall": 1.0
+    },
+    {
+      "typology": "ML-10",
+      "test_positives": 75,
+      "recall": 0.92
+    },
+    {
+      "typology": "ML-11",
+      "test_positives": 105,
+      "recall": 0.9714
+    },
+    {
+      "typology": "ML-13",
+      "test_positives": 129,
+      "recall": 0.9767
+    },
+    {
+      "typology": "ML-14",
+      "test_positives": 150,
+      "recall": 0.9667
+    },
+    {
+      "typology": "ML-15",
+      "test_positives": 72,
+      "recall": 0.9583
+    },
+    {
+      "typology": "ML-16",
+      "test_positives": 105,
+      "recall": 0.981
+    },
+    {
+      "typology": "ML-17",
+      "test_positives": 84,
+      "recall": 0.9405
+    },
+    {
+      "typology": "ML-18",
+      "test_positives": 105,
+      "recall": 0.981
+    },
+    {
+      "typology": "ML-19",
+      "test_positives": 87,
+      "recall": 0.931
+    },
+    {
+      "typology": "ML-20",
+      "test_positives": 147,
+      "recall": 0.9592
+    },
+    {
+      "typology": "ML-21",
+      "test_positives": 105,
+      "recall": 0.9524
+    },
+    {
+      "typology": "ML-22",
+      "test_positives": 78,
+      "recall": 0.6667
+    },
+    {
+      "typology": "ML-23",
+      "test_positives": 60,
+      "recall": 0.7167
+    },
+    {
+      "typology": "ML-24",
+      "test_positives": 87,
+      "recall": 0.6782
+    },
+    {
+      "typology": "ML-25",
+      "test_positives": 90,
+      "recall": 0.6444
+    },
+    {
+      "typology": "ML-26",
+      "test_positives": 60,
+      "recall": 0.6833
+    },
+    {
+      "typology": "ML-27",
+      "test_positives": 69,
+      "recall": 0.6812
+    },
+    {
+      "typology": "ML-28",
+      "test_positives": 87,
+      "recall": 0.6897
+    },
+    {
+      "typology": "ML-30",
+      "test_positives": 63,
+      "recall": 0.6667
+    },
+    {
+      "typology": "ML-32",
+      "test_positives": 81,
+      "recall": 0.9383
+    },
+    {
+      "typology": "TB-01",
+      "test_positives": 55,
+      "recall": 0.6364
+    },
+    {
+      "typology": "TB-02",
+      "test_positives": 82,
+      "recall": 0.8537
+    },
+    {
+      "typology": "TB-03",
+      "test_positives": 62,
+      "recall": 0.7097
+    },
+    {
+      "typology": "TB-04",
+      "test_positives": 54,
+      "recall": 0.6667
+    },
+    {
+      "typology": "TB-05",
+      "test_positives": 84,
+      "recall": 1.0
+    },
+    {
+      "typology": "TB-C1",
+      "test_positives": 457,
+      "recall": 0.7724
+    }
+  ],
+  "holdout": {
+    "rows": 2000,
+    "positives": 2000,
+    "pr_auc": 1.0,
+    "roc_auc": NaN,
+    "precision": 1.0,
+    "recall": 0.449,
+    "f1": 0.6197377501725327,
+    "false_positive_rate": 0.0,
+    "tp": 898,
+    "fp": 0,
+    "fn": 1102,
+    "tn": 0
+  },
+  "holdout_recall_by_typology": {
+    "ML-29": 0.584,
+    "ML-31": 0.314
+  },
+  "permutation_importance_top20": {
+    "log_amount": 0.37866246372508977,
+    "rail_MPESA_P2P": 0.34577657967143227,
+    "hrs_since_in": 0.07615255640308922,
+    "in_sum_log_24h": 0.06191339845386038,
+    "new_counterparty": 0.03901644626958234,
+    "purpose_code_OTHER": 0.038219766813898236,
+    "rail_PESALINK": 0.033393851868143254,
+    "out_sum_log_30d": 0.030623598712525252,
+    "in_sum_log_7d": 0.027008680165420757,
+    "purpose_code_SUPPLIER": 0.02126035921863471,
+    "rail_MPESA_B2C": 0.018265884861824122,
+    "out_sum_log_7d": 0.016478688636638667,
+    "new_counterparty_7d": 0.0163773673743793,
+    "hrs_since_out": 0.010116694371361201,
+    "hour_eat": 0.009922476114515503,
+    "rail_SWIFT": 0.008781332043517684,
+    "purpose_code_GIFT": 0.008393125413323266,
+    "purpose_code_TRADE": 0.008355649700153345,
+    "out_count_30d": 0.006736597655471077,
+    "rail_MPESA_C2B": 0.005606107863715774
+  },
+  "features": [
+    "log_amount",
+    "hour_eat",
+    "day_of_week",
+    "night",
+    "rail_MPESA_B2B",
+    "rail_MPESA_B2C",
+    "rail_MPESA_C2B",
+    "rail_MPESA_P2P",
+    "rail_PESALINK",
+    "rail_RTGS",
+    "rail_SWIFT",
+    "channel_API",
+    "channel_MOBILE_APP",
+    "channel_USSD",
+    "channel_WEB",
+    "originator_party_type_INDIVIDUAL",
+    "originator_party_type_ORGANISATION",
+    "beneficiary_party_type_INDIVIDUAL",
+    "beneficiary_party_type_ORGANISATION",
+    "currency_KES",
+    "currency_USD",
+    "purpose_code_GIFT",
+    "purpose_code_OTHER",
+    "purpose_code_SALARY",
+    "purpose_code_SUPPLIER",
+    "purpose_code_TRADE",
+    "purpose_code_UTILITY",
+    "out_count_1h",
+    "out_sum_log_1h",
+    "out_count_24h",
+    "out_sum_log_24h",
+    "out_count_7d",
+    "out_sum_log_7d",
+    "out_count_30d",
+    "out_sum_log_30d",
+    "in_count_24h",
+    "in_sum_log_24h",
+    "b_fanin_count_24h",
+    "in_count_7d",
+    "in_sum_log_7d",
+    "b_fanin_count_7d",
+    "forward_ratio_24h",
+    "hrs_since_out",
+    "hrs_since_in",
+    "hrs_since_device_event",
+    "hrs_since_out_missing",
+    "hrs_since_in_missing",
+    "hrs_since_device_event_missing",
+    "post_binding_72h",
+    "device_missing",
+    "device_new_for_account",
+    "device_velocity_7d",
+    "new_counterparty",
+    "new_counterparty_7d",
+    "post_binding_new_cp"
+  ],
+  "seconds_total": 853
+}
