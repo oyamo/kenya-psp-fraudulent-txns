@@ -1,0 +1,11 @@
+{
+  "id": "oyamobrian/oyamopay-aml-synthetic",
+  "title": "OyamoPay Synthetic AML Transactions v3",
+  "subtitle": "1.03M synthetic transactions, channels and device signals, 30k labelled",
+  "description": "Synthetic Kenyan mobile-money and bank transactions for AML model development (v3 files). 1,034,000 rows, 30,000 labelled suspicious (FR-04, FR-07, FR-08, FR-10 fraud; TB-01 to TB-05 and TB-C1 trade; ML-01 to ML-32 layering, ML-29 and ML-31 holdout only). Each transaction has a channel (MOBILE_APP, USSD, WEB, API) and a device_id (empty for USSD and API). device_events.csv holds device-binding events (attacker bindings on fraud cases, ordinary rebinds). There are no SIM events. Labels come from the generating scenario. Not real customer data. FX rates are placeholders. See README.md, run_manifest.json and validation_report.json.",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ]
+}

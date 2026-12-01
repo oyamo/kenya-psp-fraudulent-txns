@@ -1,0 +1,497 @@
+{
+  "run_id": "oyp-p1-s0-x01000",
+  "rows": 1034000,
+  "schema_checks_passed": true,
+  "schema_checks": [
+    {
+      "id": 1,
+      "name": "every account ID in transactions exists in accounts.csv",
+      "passed": true,
+      "detail": "missing=0"
+    },
+    {
+      "id": 2,
+      "name": "every alert_id exists in alerts.csv",
+      "passed": true,
+      "detail": "missing=0"
+    },
+    {
+      "id": 3,
+      "name": "SWIFT: exactly one of originator/beneficiary country is KE",
+      "passed": true,
+      "detail": "rows=31200 bad=0"
+    },
+    {
+      "id": 4,
+      "name": "RTGS and PESALINK: both countries KE",
+      "passed": true,
+      "detail": "rows=183728 bad=0"
+    },
+    {
+      "id": 5,
+      "name": "MPESA_B2B: both parties are ORGANISATION",
+      "passed": true,
+      "detail": "rows=114072 bad=0"
+    },
+    {
+      "id": 6,
+      "name": "MPESA_B2C originator is ORGANISATION; MPESA_P2P both INDIVIDUAL",
+      "passed": true,
+      "detail": "b2c=125400 p2p=93100 bad=0"
+    },
+    {
+      "id": 7,
+      "name": "amount_kes equals amount_native times fx_rate_to_kes within rounding",
+      "passed": true,
+      "detail": "bad=0"
+    },
+    {
+      "id": 8,
+      "name": "is_suspicious is false for N and SCR rows",
+      "passed": true,
+      "detail": "bad=0"
+    },
+    {
+      "id": 9,
+      "name": "modifiers annotate existing rows; no extra rows",
+      "passed": true,
+      "detail": "bad=0 rows=1034000 base_rows=1034000"
+    },
+    {
+      "id": 10,
+      "name": "needs_review is true for every N-09 row",
+      "passed": true,
+      "detail": "rows=29100 bad=0"
+    },
+    {
+      "id": 11,
+      "name": "every typology appears in train, validation and test",
+      "passed": true,
+      "detail": "FR-04, FR-07, FR-08, FR-10, ML-01, ML-03, ML-04, ML-05, ML-06, ML-07, ML-08, ML-09, ML-10, ML-11, ML-13, ML-14, ML-15, ML-16, ML-17, ML-18, ML-19, ML-20, ML-21, ML-22, ML-23, ML-24, ML-25, ML-26, ML-27, ML-28, ML-29, ML-30, ML-31, ML-32, TB-01, TB-02, TB-03, TB-04, TB-05, TB-C1"
+    },
+    {
+      "id": 12,
+      "name": "holdout rows only contain holdout typologies",
+      "passed": true,
+      "detail": "bad=0"
+    },
+    {
+      "id": 13,
+      "name": "no feature column name matches a label column",
+      "passed": true,
+      "detail": "no feature table in this run"
+    },
+    {
+      "id": 14,
+      "name": "structuring scenarios need structuring_threshold_kes",
+      "passed": true,
+      "detail": "structuring rows=False threshold=None"
+    },
+    {
+      "id": 15,
+      "name": "no TF rows are generated",
+      "passed": true,
+      "detail": "tf_rows=0"
+    },
+    {
+      "id": 16,
+      "name": "only built FR codes are generated (FR-04, FR-07, FR-08, FR-10)",
+      "passed": true,
+      "detail": "codes=['FR-04', 'FR-07', 'FR-08', 'FR-10']"
+    }
+  ],
+  "quality_gates": {
+    "Q2_caps": {
+      "passed": true,
+      "per_transaction_violations": 0,
+      "daily_violations": 0,
+      "balance_violations": 0
+    },
+    "Q3_amount_shape": {
+      "passed": true,
+      "streams": {
+        "N-01 retail C2B": {
+          "rows": 339500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 83.0,
+              "target": 83.28,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 299.0,
+              "target": 300.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 1078.0,
+              "target": 1080.67,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-04 supplier B2B": {
+          "rows": 114072,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 749.0,
+              "target": 755.99,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 3902.0,
+              "target": 4000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 20409.0,
+              "target": 21164.21,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-04 RTGS corporate": {
+          "rows": 2328,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 113000.0,
+              "target": 111042.5,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 398114.0,
+              "target": 400000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 1429892.0,
+              "target": 1440889.79,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-05 settlement PESALINK": {
+          "rows": 174600,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 3223.0,
+              "target": 3222.6,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 15042.0,
+              "target": 15000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 70400.0,
+              "target": 69819.41,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-06 dormant C2B": {
+          "rows": 48500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 53.0,
+              "target": 53.81,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 150.0,
+              "target": 150.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 417.0,
+              "target": 418.17,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-07 December C2B": {
+          "rows": 58484,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 124.0,
+              "target": 124.92,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 449.0,
+              "target": 450.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 1626.0,
+              "target": 1621.0,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-07 school fees": {
+          "rows": 38516,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 5373.0,
+              "target": 5380.65,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 15040.0,
+              "target": 15000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 41379.0,
+              "target": 41816.52,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-08 group P2P": {
+          "rows": 48500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 232.0,
+              "target": 231.75,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 497.0,
+              "target": 500.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 1073.0,
+              "target": 1078.73,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-10 B2C refund": {
+          "rows": 4500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 365.0,
+              "target": 366.32,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 1536.0,
+              "target": 1500.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 6214.0,
+              "target": 6142.13,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-11 B2C payout": {
+          "rows": 4500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 353.0,
+              "target": 366.32,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 1486.0,
+              "target": 1500.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 6137.0,
+              "target": 6142.13,
+              "within_5pct": true
+            }
+          }
+        },
+        "N-09 profile P2P": {
+          "rows": 29100,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 28796.0,
+              "target": 28696.79,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 79369.0,
+              "target": 80000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 219708.0,
+              "target": 223021.43,
+              "within_5pct": true
+            }
+          }
+        },
+        "FR-10 P2P": {
+          "rows": 1500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 823.0,
+              "target": 832.82,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 2925.0,
+              "target": 3000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 10526.0,
+              "target": 10806.67,
+              "within_5pct": true
+            }
+          }
+        },
+        "TB-C1 prepayment leg (USD)": {
+          "rows": 1500,
+          "passed": true,
+          "quantiles": {
+            "p10": {
+              "got": 14301.2,
+              "target": 14348.4,
+              "within_5pct": true
+            },
+            "p50": {
+              "got": 38929.54,
+              "target": 40000.0,
+              "within_5pct": true
+            },
+            "p90": {
+              "got": 110251.77,
+              "target": 111510.72,
+              "within_5pct": true
+            }
+          }
+        }
+      }
+    },
+    "Q4_income": {
+      "passed": true,
+      "share_at_or_below_50k": 0.8886,
+      "target": "0.89 +/- 0.02"
+    },
+    "Q5_mix": {
+      "passed": true,
+      "within_family_pp": {
+        "N-01": {
+          "got": 33.81,
+          "budget": 33.81
+        },
+        "N-03": {
+          "got": 11.59,
+          "budget": 11.59
+        },
+        "N-04": {
+          "got": 11.59,
+          "budget": 11.59
+        },
+        "N-05": {
+          "got": 17.39,
+          "budget": 17.39
+        },
+        "N-06": {
+          "got": 4.83,
+          "budget": 4.83
+        },
+        "N-07": {
+          "got": 9.66,
+          "budget": 9.66
+        },
+        "N-08": {
+          "got": 4.83,
+          "budget": 4.83
+        },
+        "N-09": {
+          "got": 2.9,
+          "budget": 2.9
+        },
+        "N-10": {
+          "got": 0.45,
+          "budget": 0.45
+        },
+        "N-12": {
+          "got": 2.49,
+          "budget": 2.49
+        },
+        "N-11": {
+          "got": 0.45,
+          "budget": 0.45
+        }
+      }
+    },
+    "Q6_positive_rate": {
+      "passed": true,
+      "rate_pct": 2.901,
+      "note": "phase 2: 2.9% against 3.0% +/- 0.2 pp"
+    },
+    "Q7_leakage": {
+      "passed": true,
+      "rail_only_auc_tb_c1": 0.9875,
+      "swift_rows": 31200,
+      "swift_rows_that_are_tb_c1": 3000,
+      "note": "rail-only AUC below 0.99 after ordinary SWIFT trade (N-12) was added"
+    },
+    "Q8_coverage": {
+      "passed": true,
+      "phases": {
+        "FR-10": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "TB-C1": [
+          "test",
+          "train",
+          "validation"
+        ]
+      }
+    },
+    "Q9_holdout_isolation": {
+      "passed": true,
+      "note": "no holdout typologies in phase 1"
+    },
+    "Q10_rail_validity": {
+      "passed": true
+    },
+    "Q11_modifiers": {
+      "passed": true,
+      "rows_added": 0
+    },
+    "Q13_provenance": {
+      "passed": true,
+      "generator_name": "oyamopay_generate.py"
+    },
+    "Q14_parameter_record": {
+      "passed": true
+    }
+  },
+  "not_implemented": [
+    "EV-01..EV-07 and DQ-01..DQ-06 are annotations only (no amount, timing or status effect)",
+    "M-Pesa B2C refund or payout has no budget row, so it is not generated",
+    "no overdraft check: debits are not limited by balance, so some accounts go negative",
+    "agents are flagged only (is_agent, FOR_PROFIT); no agent activity",
+    "PEP is a flag with relation SELF; the domestic/foreign split is not representable in the schema",
+    "bank accounts for 40% of individuals exist but have no transactions",
+    "N-02 merged into N-03 (no separate rows)"
+  ]
+}

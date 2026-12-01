@@ -1,0 +1,124 @@
+{
+  "run_id": "oyp-p1-s0-x01000",
+  "seed": 0,
+  "scale": 1.0,
+  "generator_name": "oyamopay_generate.py",
+  "generator_version": "phase1-0.1.0+sha256:6b82ed24681dbbb2",
+  "amlsim_commit": null,
+  "catalogue_version": "FINAL",
+  "schema_version": "FINAL",
+  "started_at_utc": "2026-12-01T12:02:15.822400+00:00",
+  "phase_split": {
+    "train": [
+      "2025-01-01",
+      "2026-01-17"
+    ],
+    "validation": [
+      "2026-01-18",
+      "2026-04-09"
+    ],
+    "test": [
+      "2026-04-10",
+      "2026-06-30"
+    ],
+    "holdout_typologies": [
+      "ML-29",
+      "ML-31"
+    ]
+  },
+  "structuring_threshold_kes": null,
+  "scenario_mix": {
+    "N-01": 339500,
+    "N-03": 116400,
+    "N-04": 116400,
+    "N-05": 174600,
+    "N-06": 48500,
+    "N-07": 97000,
+    "N-08": 48500,
+    "N-09": 29100,
+    "N-10": 4500,
+    "N-12": 25000,
+    "FR-04": 1500,
+    "FR-07": 1500,
+    "FR-08": 1500,
+    "TB-01": 600,
+    "TB-02": 600,
+    "TB-03": 600,
+    "TB-04": 600,
+    "TB-05": 600,
+    "ML-01": 286,
+    "ML-03": 286,
+    "ML-04": 286,
+    "ML-05": 286,
+    "ML-06": 286,
+    "ML-07": 285,
+    "ML-08": 285,
+    "ML-09": 750,
+    "ML-10": 750,
+    "ML-11": 750,
+    "ML-13": 750,
+    "ML-14": 750,
+    "ML-15": 750,
+    "ML-16": 750,
+    "ML-17": 750,
+    "ML-18": 750,
+    "ML-19": 750,
+    "ML-20": 750,
+    "ML-21": 750,
+    "ML-22": 572,
+    "ML-23": 572,
+    "ML-24": 572,
+    "ML-25": 571,
+    "ML-26": 571,
+    "ML-27": 571,
+    "ML-28": 571,
+    "ML-29": 1000,
+    "ML-30": 500,
+    "ML-31": 1000,
+    "ML-32": 500,
+    "N-11": 4500,
+    "FR-10": 1500,
+    "TB-C1": 3000
+  },
+  "rail_mix": {},
+  "row_counts": {
+    "transactions.csv": 1034000,
+    "accounts.csv": 239000,
+    "parties.csv": 178000,
+    "alerts.csv": 9959,
+    "device_events.csv": 4875,
+    "invoices.csv": 3000,
+    "shipments.csv": 2850
+  },
+  "base_rows": 1034000,
+  "replay_dropped_rows_total": 4538,
+  "count_shortfalls_vs_target": {},
+  "fx_source": "placeholder",
+  "parameters": {
+    "sourced": [
+      "caps",
+      "income.employed_floor_kes",
+      "income.mu (derived from S5)"
+    ],
+    "assumption": [
+      "timing",
+      "income.sigma",
+      "population",
+      "balances",
+      "amounts",
+      "timing_details",
+      "fx (placeholder)",
+      "modifiers",
+      "oversample"
+    ]
+  },
+  "not_implemented": [
+    "EV-01..EV-07 and DQ-01..DQ-06 are annotations only (no amount, timing or status effect)",
+    "M-Pesa B2C refund or payout has no budget row, so it is not generated",
+    "no overdraft check: debits are not limited by balance, so some accounts go negative",
+    "agents are flagged only (is_agent, FOR_PROFIT); no agent activity",
+    "PEP is a flag with relation SELF; the domestic/foreign split is not representable in the schema",
+    "bank accounts for 40% of individuals exist but have no transactions",
+    "N-02 merged into N-03 (no separate rows)"
+  ]
+}
